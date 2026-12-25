@@ -13,6 +13,6 @@ public class ClientPacketListenerMixin {
     // HEAD: the item entity still exists, before vanilla shrinks or removes it.
     @Inject(method = "handleTakeItemEntity", at = @At("HEAD"))
     private void buildplanner$onPickup(ClientboundTakeItemEntityPacket packet, CallbackInfo ci) {
-        Tracker.onPickup(packet.getItemId(), packet.getPlayerId(), packet.getAmount());
+        Tracker.onPickup(packet.itemId(), packet.playerId(), packet.amount());
     }
 }
